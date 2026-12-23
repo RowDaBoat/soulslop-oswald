@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>hud states</title><link rel="icon" href="data:,">
+<style>
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; overflow: hidden; background: #050507 center / cover no-repeat; transform-origin: 0 0; }
+#stage > .hud { position: absolute; }
+#bar { position: fixed; z-index: 99; left: 8px; top: 8px; max-width: 420px; padding: 4px 8px; font: 12px/1.7 ui-monospace, monospace; background: #000a; }
+#bar a { color: #9cf; margin-right: .7em; }
+#bar b { color: #fff; margin-right: .7em; }
+#sheet { display: grid; gap: 6px; padding: 6px; box-sizing: border-box; background: #222; }
+#sheet figure { margin: 0; position: relative; overflow: hidden; background: #000; }
+#sheet iframe { border: 0; transform-origin: 0 0; position: absolute; left: 0; top: 0; }
+#sheet figcaption { position: absolute; left: 4px; bottom: 2px; font: 11px ui-monospace, monospace; color: #8f8; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+</style><body><div id="stage"></div><script type="module" src="./ui.ts"></script></body></html>

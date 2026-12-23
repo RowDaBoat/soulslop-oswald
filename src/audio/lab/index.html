@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Audio lab</title><link rel="icon" href="data:,">
+<style>
+  body { margin: 0; padding: 22px; background: #12110f; color: #cfc6b4; font: 14px/1.45 Georgia, serif } h1 { font-size: 19px; font-weight: 400; margin: 0 0 4px; color: #e7dcc2 } h2 { font-size: 13px; font-weight: 400; color: #a8976f; margin: 18px 0 6px }
+  button { background: #1d1b17; color: inherit; border: 1px solid #3d372b; padding: 5px 10px; margin: 0 5px 6px 0; font: inherit; font-size: 13px; cursor: pointer } button:hover { border-color: #b79a55 } button.on { background: #3a311d; border-color: #b79a55 }
+  #meter { height: 6px; background: #1d1b17; margin: 10px 0; max-width: 700px } #meter i { display: block; height: 100%; width: 0; background: #b79a55 } p { margin: 0 0 8px; max-width: 70ch; color: #9b927f }
+</style>
+<h1>Audio lab</h1>
+<p>Every event of the game, one button each. The first click switches the sound on. The proof tool art/audio/prove.mjs drives the same page without loudspeakers.</p>
+<div id="top"></div><div id="meter"><i></i></div><div id="cases"></div>
+<script type="module" src="./lab.ts"></script>
+</html>

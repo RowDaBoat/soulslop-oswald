@@ -1,0 +1,5 @@
+.hud { position: fixed; inset: 0; z-index: 10; overflow: hidden; pointer-events: none; user-select: none; -webkit-user-select: none; contain: strict; }
+.hud > * { position: absolute; inset: 0; }
+/* the end of a fight takes the light out of the picture, not out of the hud: see dusk() in hud.ts. Blending needs the picture in the same stacking context, so these two lie outside of .hud */
+.dusk { position: fixed; inset: 0; z-index: 9; background: #000; pointer-events: none; }
+.dusk.burn { mix-blend-mode: soft-light; }

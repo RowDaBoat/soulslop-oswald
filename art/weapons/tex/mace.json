@@ -1,0 +1,40 @@
+{
+ "materials": {
+  "mace": {
+   "files": {
+    "normal": "art/weapons/tex/mace_normal.png",
+    "base": "art/weapons/tex/mace_base.png",
+    "orm": "art/weapons/tex/mace_orm.png",
+    "emit": "art/weapons/tex/mace_emit.png"
+   },
+   "alpha": false,
+   "alphaMode": "OPAQUE",
+   "extras": {
+    "glow": "gold",
+    "chrome": 1.0,
+    "detail": 0.15
+   },
+   "tile": null,
+   "double": false,
+   "emissive": 3.8
+  },
+  "mace_runes": {
+   "files": {
+    "normal": "art/weapons/tex/mace_runes_normal.png",
+    "base": "art/weapons/tex/mace_runes_base.png",
+    "orm": "art/weapons/tex/mace_runes_orm.png",
+    "emit": "art/weapons/tex/mace_runes_emit.png"
+   },
+   "alpha": false,
+   "alphaMode": "OPAQUE",
+   "extras": {
+    "glow": "gold",
+    "chrome": 0.8,
+    "detail": 0.15
+   },
+   "tile": null,
+   "double": false,
+   "emissive": 3.8
+  }
+ }
+}

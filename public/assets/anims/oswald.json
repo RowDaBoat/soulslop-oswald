@@ -1,0 +1,623 @@
+{
+ "fps": 60,
+ "clips": {
+  "kneel": {
+   "duration": 7.0,
+   "loop": true,
+   "speed": 0.0,
+   "events": []
+  },
+  "rise": {
+   "duration": 4.0,
+   "loop": false,
+   "speed": 0.0,
+   "events": [
+    {
+     "t": 1.7667,
+     "n": "step_r"
+    },
+    {
+     "t": 3.1333,
+     "n": "drag_on"
+    },
+    {
+     "t": 3.2667,
+     "n": "drag_off"
+    },
+    {
+     "t": 3.8,
+     "n": "cancel"
+    }
+   ]
+  },
+  "idle": {
+   "duration": 6.4,
+   "loop": true,
+   "speed": 0.0,
+   "events": []
+  },
+  "walk_f": {
+   "duration": 1.4666666666666666,
+   "loop": true,
+   "speed": 1.237856449468204,
+   "events": [
+    {
+     "t": 0.0,
+     "n": "step_l"
+    },
+    {
+     "t": 0.7167,
+     "n": "step_r"
+    }
+   ]
+  },
+  "walk_b": {
+   "duration": 1.4666666666666666,
+   "loop": true,
+   "speed": 0.5212027155655596,
+   "events": [
+    {
+     "t": 0.0,
+     "n": "step_l"
+    },
+    {
+     "t": 0.6833,
+     "n": "step_r"
+    }
+   ]
+  },
+  "strafe_l": {
+   "duration": 1.3333333333333333,
+   "loop": true,
+   "speed": 0.58,
+   "events": [
+    {
+     "t": 0.0,
+     "n": "step_l"
+    },
+    {
+     "t": 0.6667,
+     "n": "step_r"
+    }
+   ]
+  },
+  "strafe_r": {
+   "duration": 1.3333333333333333,
+   "loop": true,
+   "speed": 0.58,
+   "events": [
+    {
+     "t": 0.0,
+     "n": "step_l"
+    },
+    {
+     "t": 0.6667,
+     "n": "step_r"
+    }
+   ]
+  },
+  "turn_l": {
+   "duration": 2.0,
+   "loop": false,
+   "speed": 0.0,
+   "events": [
+    {
+     "t": 0.5667,
+     "n": "step_l"
+    },
+    {
+     "t": 1.0833,
+     "n": "step_r"
+    },
+    {
+     "t": 1.5167,
+     "n": "step_l"
+    },
+    {
+     "t": 1.7333,
+     "n": "cancel"
+    }
+   ]
+  },
+  "turn_r": {
+   "duration": 2.0,
+   "loop": false,
+   "speed": 0.0,
+   "events": [
+    {
+     "t": 0.5667,
+     "n": "step_r"
+    },
+    {
+     "t": 1.0833,
+     "n": "step_l"
+    },
+    {
+     "t": 1.5167,
+     "n": "step_r"
+    },
+    {
+     "t": 1.7333,
+     "n": "cancel"
+    }
+   ]
+  },
+  "mace_light": {
+   "duration": 4.766666666666667,
+   "loop": false,
+   "speed": 0.0,
+   "events": [
+    {
+     "t": 0.0,
+     "n": "track_on"
+    },
+    {
+     "t": 0.95,
+     "n": "track_off"
+    },
+    {
+     "t": 1.05,
+     "n": "whoosh",
+     "data": {
+      "k": "mace_down"
+     }
+    },
+    {
+     "t": 1.05,
+     "n": "trail_on"
+    },
+    {
+     "t": 1.15,
+     "n": "step_r"
+    },
+    {
+     "t": 1.15,
+     "n": "hit_on",
+     "data": {
+      "k": "mace_down"
+     }
+    },
+    {
+     "t": 1.25,
+     "n": "impact",
+     "data": {
+      "k": "mace_down"
+     }
+    },
+    {
+     "t": 1.2833,
+     "n": "hit_off"
+    },
+    {
+     "t": 1.3,
+     "n": "trail_off"
+    },
+    {
+     "t": 1.5,
+     "n": "track_on"
+    },
+    {
+     "t": 1.5,
+     "n": "drag_on"
+    },
+    {
+     "t": 1.8141,
+     "n": "step_l"
+    },
+    {
+     "t": 2.0167,
+     "n": "track_off"
+    },
+    {
+     "t": 2.0167,
+     "n": "whoosh",
+     "data": {
+      "k": "mace_up"
+     }
+    },
+    {
+     "t": 2.0167,
+     "n": "trail_on"
+    },
+    {
+     "t": 2.0833,
+     "n": "drag_off"
+    },
+    {
+     "t": 2.0833,
+     "n": "hit_on",
+     "data": {
+      "k": "mace_up"
+     }
+    },
+    {
+     "t": 2.2,
+     "n": "hit_off"
+    },
+    {
+     "t": 2.2167,
+     "n": "trail_off"
+    },
+    {
+     "t": 2.4169,
+     "n": "whoosh",
+     "data": {
+      "k": "mace_circle"
+     }
+    },
+    {
+     "t": 2.4169,
+     "n": "trail_on"
+    },
+    {
+     "t": 2.4333,
+     "n": "step_r"
+    },
+    {
+     "t": 2.4333,
+     "n": "track_off"
+    },
+    {
+     "t": 2.4502,
+     "n": "hit_on",
+     "data": {
+      "k": "mace_circle"
+     }
+    },
+    {
+     "t": 2.7623,
+     "n": "step_r"
+    },
+    {
+     "t": 3.05,
+     "n": "hit_off"
+    },
+    {
+     "t": 3.0667,
+     "n": "trail_off"
+    },
+    {
+     "t": 3.15,
+     "n": "drag_on"
+    },
+    {
+     "t": 3.3167,
+     "n": "drag_off"
+    },
+    {
+     "t": 3.6,
+     "n": "drag_on"
+    },
+    {
+     "t": 4.05,
+     "n": "step_r"
+    },
+    {
+     "t": 4.2333,
+     "n": "drag_off"
+    },
+    {
+     "t": 4.2667,
+     "n": "cancel"
+    }
+   ]
+  },
+  "mace_heavy": {
+   "duration": 3.933333333333333,
+   "loop": false,
+   "speed": 0.0,
+   "events": [
+    {
+     "t": 0.0,
+     "n": "track_on"
+    },
+    {
+     "t": 1.4,
+     "n": "track_off"
+    },
+    {
+     "t": 1.5,
+     "n": "whoosh",
+     "data": {
+      "k": "mace_slam"
+     }
+    },
+    {
+     "t": 1.5,
+     "n": "trail_on"
+    },
+    {
+     "t": 1.5833,
+     "n": "step_l"
+    },
+    {
+     "t": 1.6167,
+     "n": "hit_on",
+     "data": {
+      "k": "mace_slam"
+     }
+    },
+    {
+     "t": 1.7,
+     "n": "hit_off"
+    },
+    {
+     "t": 1.7,
+     "n": "impact",
+     "data": {
+      "k": "mace_slam"
+     }
+    },
+    {
+     "t": 1.7,
+     "n": "shockwave"
+    },
+    {
+     "t": 1.7167,
+     "n": "trail_off"
+    },
+    {
+     "t": 2.7,
+     "n": "track_on"
+    },
+    {
+     "t": 2.7333,
+     "n": "drag_on"
+    },
+    {
+     "t": 3.1,
+     "n": "drag_off"
+    },
+    {
+     "t": 3.1833,
+     "n": "step_r"
+    },
+    {
+     "t": 3.4,
+     "n": "cancel"
+    }
+   ]
+  },
+  "circlet": {
+   "duration": 3.7666666666666666,
+   "loop": false,
+   "speed": 0.0,
+   "events": [
+    {
+     "t": 0.0,
+     "n": "track_on"
+    },
+    {
+     "t": 0.3667,
+     "n": "conjure",
+     "data": {
+      "i": 0
+     }
+    },
+    {
+     "t": 0.9333,
+     "n": "whoosh"
+    },
+    {
+     "t": 0.95,
+     "n": "step_r"
+    },
+    {
+     "t": 1.0167,
+     "n": "shoot",
+     "data": {
+      "i": 0
+     }
+    },
+    {
+     "t": 1.3,
+     "n": "conjure",
+     "data": {
+      "i": 1
+     }
+    },
+    {
+     "t": 1.7,
+     "n": "whoosh"
+    },
+    {
+     "t": 1.75,
+     "n": "step_l"
+    },
+    {
+     "t": 1.7833,
+     "n": "shoot",
+     "data": {
+      "i": 1
+     }
+    },
+    {
+     "t": 2.1333,
+     "n": "conjure",
+     "data": {
+      "i": 2
+     }
+    },
+    {
+     "t": 2.45,
+     "n": "whoosh"
+    },
+    {
+     "t": 2.5333,
+     "n": "shoot",
+     "data": {
+      "i": 2
+     }
+    },
+    {
+     "t": 2.6,
+     "n": "track_off"
+    },
+    {
+     "t": 3.1667,
+     "n": "cancel"
+    }
+   ]
+  },
+  "stagger": {
+   "duration": 3.2333333333333334,
+   "loop": false,
+   "speed": 0.0,
+   "events": [
+    {
+     "t": 0.1833,
+     "n": "step_r"
+    },
+    {
+     "t": 0.2667,
+     "n": "step_l"
+    },
+    {
+     "t": 0.5,
+     "n": "drag_on"
+    },
+    {
+     "t": 0.75,
+     "n": "drag_off"
+    },
+    {
+     "t": 0.7667,
+     "n": "kneel"
+    },
+    {
+     "t": 2.2833,
+     "n": "drag_on"
+    },
+    {
+     "t": 2.4333,
+     "n": "step_r"
+    },
+    {
+     "t": 2.6,
+     "n": "cancel"
+    },
+    {
+     "t": 3.1333,
+     "n": "drag_off"
+    }
+   ]
+  },
+  "roar": {
+   "duration": 2.6333333333333333,
+   "loop": false,
+   "speed": 0.0,
+   "events": [
+    {
+     "t": 0.0,
+     "n": "track_on"
+    },
+    {
+     "t": 0.1333,
+     "n": "drag_on"
+    },
+    {
+     "t": 0.45,
+     "n": "step_r"
+    },
+    {
+     "t": 0.7333,
+     "n": "whoosh"
+    },
+    {
+     "t": 0.75,
+     "n": "drag_off"
+    },
+    {
+     "t": 0.85,
+     "n": "step_l"
+    },
+    {
+     "t": 1.7,
+     "n": "track_off"
+    },
+    {
+     "t": 1.75,
+     "n": "trail_on"
+    },
+    {
+     "t": 1.7833,
+     "n": "step_r"
+    },
+    {
+     "t": 1.9,
+     "n": "impact",
+     "data": {
+      "k": "mace_down"
+     }
+    },
+    {
+     "t": 1.9167,
+     "n": "trail_off"
+    },
+    {
+     "t": 2.0667,
+     "n": "drag_on"
+    },
+    {
+     "t": 2.3,
+     "n": "drag_off"
+    },
+    {
+     "t": 2.3167,
+     "n": "cancel"
+    }
+   ]
+  },
+  "death": {
+   "duration": 4.6,
+   "loop": false,
+   "speed": 0.0,
+   "events": [
+    {
+     "t": 0.0854,
+     "n": "drag_on"
+    },
+    {
+     "t": 0.2905,
+     "n": "step_r"
+    },
+    {
+     "t": 0.6494,
+     "n": "step_l"
+    },
+    {
+     "t": 0.8544,
+     "n": "drag_off"
+    },
+    {
+     "t": 0.9399,
+     "n": "step_r"
+    },
+    {
+     "t": 1.162,
+     "n": "step_l"
+    },
+    {
+     "t": 1.6063,
+     "n": "kneel"
+    },
+    {
+     "t": 1.7601,
+     "n": "kneel"
+    },
+    {
+     "t": 3.1075,
+     "n": "drag_on"
+    },
+    {
+     "t": 3.3962,
+     "n": "drag_off"
+    },
+    {
+     "t": 3.6,
+     "n": "thud"
+    }
+   ]
+  }
+ }
+}

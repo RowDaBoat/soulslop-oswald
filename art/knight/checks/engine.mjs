@@ -1,0 +1,6 @@
+// the character runtime's own checks with another knight.glb: node art/knight/checks/engine.mjs /abs/FILE.glb|- [layers,cloth,belt,bindpose,legs,weapon,feet]
+import { BASE, ensureServer, launch } from '../../../tools/lib/browser.mjs';
+const [glb = '-', only = 'layers,cloth,belt,bindpose,legs,weapon,feet'] = process.argv.slice(2); await ensureServer(); const b = await launch(), p = await (await b.newContext({ viewport: { width: 900, height: 700 } })).newPage(), bad = []; p.on('pageerror', e => bad.push(String(e).slice(0, 200))); p.on('console', m => { if (/warn|error/.test(m.type())) bad.push(m.text().slice(0, 200)); });
+if (glb !== '-') await p.route('**/characters/knight.glb*', r => r.fulfill({ path: glb, contentType: 'model/gltf-binary' }));
+await p.goto(`${BASE}/dev/characters.html?check=1&id=knight&ui=0&only=${only}`, { waitUntil: 'commit', timeout: 600000 }); await p.waitForFunction('window.__checks !== undefined || window.__error', null, { timeout: 560000 });
+const r = await p.evaluate('window.__checks'); for (const x of r ?? []) if (/knight/.test(x.name) || !x.ok) console.log(`${x.ok ? 'ok  ' : 'FAIL'} ${x.name}\n     ${x.info}`); console.log('messages', bad.length, bad.slice(0, 4)); await b.close();

@@ -1,0 +1,20 @@
+{
+ "materials": {
+  "shield": {
+   "files": {
+    "normal": "art/weapons/tex/shield_normal.png",
+    "base": "art/weapons/tex/shield_base.png",
+    "orm": "art/weapons/tex/shield_orm.png"
+   },
+   "alpha": false,
+   "alphaMode": "OPAQUE",
+   "extras": {
+    "chrome": 0.35,
+    "detail": 0.15
+   },
+   "tile": null,
+   "double": false,
+   "emissive": 1.0
+  }
+ }
+}

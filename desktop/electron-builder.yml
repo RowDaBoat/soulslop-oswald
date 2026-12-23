@@ -1,0 +1,19 @@
+appId: game.oswald.gilded-dark-knight
+productName: Oswald
+copyright: 'Music: Scott Buckley (CC BY 4.0). Voices: Michel Baradari (CC BY 3.0). See CREDITS.txt'
+directories: { output: ../release, buildResources: build }
+# the finished build of the game, made with `npm run build`
+files: [main.cjs, package.json, { from: ../dist, to: game }]
+# the game is read as it is: no archive in between
+asar: false
+compression: normal
+afterPack: build/after-pack.cjs
+extraResources:
+  - { from: build/CREDITS.txt, to: CREDITS.txt }
+mac: { target: zip, category: public.app-category.action-games, icon: build/icon.png, identity: '-', hardenedRuntime: false, gatekeeperAssess: false, artifactName: 'Oswald-Mac.zip' }
+win: { target: portable, icon: build/icon.png }
+# it unpacks itself first, which takes a moment
+portable: { splashImage: build/splash.bmp, artifactName: 'Oswald-Windows.exe' }
+linux: { target: AppImage, icon: build/icon.png, category: Game, executableArgs: [--no-sandbox], artifactName: 'Oswald-Linux.AppImage' }
+toolsets: { appimage: '1.0.2' }
+publish: null

@@ -1,0 +1,7 @@
+#!/bin/sh
+# Animation toolkit, see README.md. Uses Blender's own Python because it has numpy and starts in 0.1 s. Blender itself is not started.
+here="$(cd "$(dirname "$0")" && pwd)"
+for py in "$ANIM_PYTHON" /Applications/Blender.app/Contents/Resources/*/python/bin/python3.*[0-9] python3; do
+  [ -n "$py" ] && command -v "$py" >/dev/null 2>&1 && exec "$py" -B "$here/cli.py" "$@"
+done
+echo "no python found, set ANIM_PYTHON to one that has numpy" >&2; exit 1

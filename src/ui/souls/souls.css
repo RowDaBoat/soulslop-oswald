@@ -1,0 +1,296 @@
+/* The souls look: aged gold hairlines, worn parchment capitals, no boxes. All sizes in --u = 1 % of the viewport height. */
+@font-face { font-family: 'Hud Display'; src: url('/assets/ui/fonts/cinzel.woff2') format('woff2'); font-weight: 400 700; font-display: block; }
+@font-face { font-family: 'Hud Text'; src: url('/assets/ui/fonts/ebgaramond.woff2') format('woff2'); font-weight: 400 600; font-display: block; }
+@font-face {
+  font-family: 'Hud Text'; src: url('/assets/ui/fonts/ebgaramond-italic.woff2') format('woff2'); font-weight: 400; font-style: italic;
+  font-display: block;
+}
+
+.souls {
+  --parch: #ded3b8; --parch-hi: #f3ead3; --parch-dim: #a79c82; --gold: #c8a868; --gold-dim: #8a7147; --lit: #dcbf83; position: absolute; inset: 0;
+  color: var(--parch); font: 500 calc(var(--u) * 2) / 1.2 'Hud Text', Georgia, serif; font-kerning: normal; text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+.souls > div, .souls .bar, .souls .bar > *, .souls .well > * { position: absolute; }
+.souls svg { display: block; overflow: visible; }
+.souls .r { width: 100%; }
+.souls .rule { position: relative; height: calc(var(--u) * 1.2); }
+.souls .rule::before, .souls .rule::after {
+  content: ''; position: absolute; top: calc(50% - var(--hl) / 2); height: var(--hl); width: calc(50% - var(--u) * var(--z) * .95);
+  transform: scaleX(var(--s, 1));
+}
+.souls .rule::before { left: 0; transform-origin: 100% 50%; background: linear-gradient(90deg, #b3935a00, #b3935aa6 42%, #ecd7a4); }
+.souls .rule::after { right: 0; transform-origin: 0 50%; background: linear-gradient(270deg, #b3935a00, #b3935aa6 42%, #ecd7a4); }
+.souls .rule svg {
+  position: absolute; left: calc(50% - var(--u) * var(--z) * .6); top: calc(50% - var(--u) * var(--z) * .6); width: calc(var(--u) * var(--z) * 1.2);
+  height: calc(var(--u) * var(--z) * 1.2);
+}
+
+/* ---- bars */
+.souls .well { inset: 0; overflow: hidden; background: linear-gradient(#060505d9, #14110fcc 45%, #0b0908d9); box-shadow: 0 0 calc(var(--u) * .9) #000000a6; }
+.souls .well > * { inset: 0; will-change: transform; }
+.souls .ghost { background: linear-gradient(#d9c48d, #b99a5a 40%, #8b6c37); }
+.souls .hp .fill { background: linear-gradient(#ffffff1f, #ffffff05 22%, #0000 48%, #00000073), url('/assets/ui/bar-red.webp') 0 0 / auto 100%; }
+.souls .st .fill { background: linear-gradient(#ffffff1f, #ffffff05 22%, #0000 48%, #00000073), url('/assets/ui/bar-green.webp') 0 0 / auto 100%; }
+.souls .boss .fill { background: linear-gradient(#ffffff1a, #ffffff05 18%, #0000 50%, #00000080), url('/assets/ui/bar-boss.webp') 0 0 / auto 100%; }
+.souls .fill::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: calc(var(--hl) * 2); background: linear-gradient(#ffd9b0, #ff8a5e 60%, #b8402c);
+  opacity: .7;
+}
+.souls .st .fill::after { background: linear-gradient(#ecf5c8, #a9cc76 60%, #5f8a3a); }
+.souls .hp .fill::after, .souls .st .fill::after { left: 0; }
+.souls .boss .fill::after { right: 0; }
+.souls .frame { position: absolute; pointer-events: none; }
+
+/* ---- player, upper right */
+.souls .player { right: var(--m); top: calc(var(--m) * .92); width: calc(var(--u) * 5.6); height: calc(var(--u) * 5.6); }
+.souls .seal { position: absolute; inset: 0; }
+.souls .seal-svg { width: 100%; height: 100%; }
+.souls .seal-glow { position: absolute; inset: calc(var(--u) * -2.4); background: radial-gradient(closest-side, #ff2a12b0, #b3140840 55%, #0000); }
+.souls .player .bar { right: calc(100% - var(--u) * .5); }
+.souls .bar.hp { top: calc(var(--u) * 1.32); }
+.souls .bar.st { top: calc(var(--u) * 3.42); }
+.souls .hp-glow {
+  inset: 0; background: linear-gradient(#ff6a4a33, #ff2a1414);
+  box-shadow: 0 0 calc(var(--u) * 1.6) #ff2a14b8, inset 0 0 calc(var(--u) * .5) #ff5a3a8c;
+}
+.souls .st-flash {
+  inset: 0; background: linear-gradient(#ffb46a2e, #d2491c4d);
+  box-shadow: 0 0 calc(var(--u) * 1.4) #ff8a3ab3, inset 0 0 0 var(--hl) #ffd79a8c, inset 0 0 calc(var(--u) * .5) #ff7a2a80;
+}
+
+/* ---- boss, bottom centre */
+.souls .bossbox { bottom: calc(var(--u) * 8.4); }
+.souls .shade {
+  position: absolute; left: -9%; right: -9%; top: calc(var(--u) * -8); bottom: calc(var(--u) * -6);
+  background: radial-gradient(closest-side, #000000a8, #00000059 55%, #0000);
+}
+.souls .name {
+  position: absolute; left: calc(var(--u) * .4); bottom: calc(100% + var(--u) * 1.75); font-size: calc(var(--u) * 3.15); font-weight: 500;
+  letter-spacing: .035em; line-height: 1; white-space: nowrap; color: var(--parch);
+  text-shadow: 0 0 calc(var(--u) * .5) #000, 0 calc(var(--u) * .12) calc(var(--u) * .3) #000000d9;
+}
+/* glowing runes and fire behind the name must not swallow it */
+.souls .name::before {
+  content: ''; position: absolute; z-index: -1; inset: calc(var(--u) * -1.6) calc(var(--u) * -5) calc(var(--u) * -1.2) calc(var(--u) * -4);
+  background: radial-gradient(closest-side, #000000c4, #00000094 55%, #0000);
+}
+.souls .dmg {
+  position: absolute; right: calc(var(--u) * .4); bottom: calc(100% + var(--u) * 1.75); font-size: calc(var(--u) * 3.15); font-weight: 500;
+  line-height: 1; letter-spacing: .04em; font-feature-settings: 'lnum', 'tnum'; color: var(--parch-hi);
+  text-shadow: 0 0 calc(var(--u) * .5) #000, 0 calc(var(--u) * .12) calc(var(--u) * .3) #000000d9;
+}
+.souls .bossbox .bar { left: 0; bottom: 0; }
+.souls .capbox { position: absolute; top: 50%; width: calc(110px * var(--ck)); height: calc(52px * var(--ck)); margin-top: calc(-26px * var(--ck)); }
+.souls .cap { width: 100%; height: 100%; }
+.souls .capbox.r { left: calc(100% + var(--cg) - 30px * var(--ck)); }
+.souls .capbox.l { right: calc(100% + var(--cg) - 30px * var(--ck)); }
+.souls .gem {
+  position: absolute; left: calc(47.5px * var(--ck)); top: calc(26px * var(--ck)); width: calc(var(--u) * 7); height: calc(var(--u) * 7);
+  margin: calc(var(--u) * -3.5); background: radial-gradient(closest-side, #ffb08ad9, #ff3a1ea6 14%, #c4140a59 42%, #0000);
+}
+.souls .line {
+  position: absolute; left: -4%; right: -4%; top: calc(50% - var(--hl)); height: calc(var(--hl) * 2);
+  background: linear-gradient(90deg, #0000, #ffe3a4 8%, #fff3d2 50%, #ffe3a4 92%, #0000); box-shadow: 0 0 calc(var(--u) * 1.2) #ffb84aa6;
+}
+.souls .spark {
+  position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 44); height: calc(var(--u) * 9); margin: calc(var(--u) * -4.5) calc(var(--u) * -22);
+  background: radial-gradient(closest-side, #ffe9bdd9, #ffb03c59 30%, #0000 72%);
+}
+
+/* ---- potions, lower left */
+.souls .potion { left: var(--m); bottom: calc(var(--m) * .86); display: flex; align-items: flex-end; }
+.souls .pshade {
+  position: absolute; inset: calc(var(--u) * -3) calc(var(--u) * -4) calc(var(--u) * -4);
+  background: radial-gradient(closest-side, #0000008c, #00000040 60%, #0000);
+}
+.souls .flask { position: relative; }
+.souls .flask canvas { display: block; }
+.souls .fhold { transform-origin: 50% 80%; }
+.souls .fglow { position: absolute; inset: calc(var(--u) * -2.5); background: radial-gradient(closest-side, #ff8a2ea6, #e0461a4d 48%, #0000); }
+.souls .count {
+  position: relative; margin: 0 0 calc(var(--u) * .7) calc(var(--u) * .7); font-size: calc(var(--u) * 4); line-height: 1;
+  font-feature-settings: 'lnum'; color: var(--parch-hi);
+  text-shadow: 0 0 calc(var(--u) * .5) #000, 0 calc(var(--u) * .12) calc(var(--u) * .3) #000000d9; transform-origin: 20% 80%;
+}
+.souls .count .x { font-size: .74em; margin-right: .1em; color: var(--parch); }
+.souls .hintkey {
+  position: absolute; left: calc(100% - var(--u) * 3.2); bottom: calc(var(--u) * 5.6); font-size: calc(var(--u) * 1.75); color: var(--parch-dim);
+  opacity: .8;
+}
+
+/* ---- hints of the first battles, lower right: two short lines, so that they end before the tip of the boss bar */
+.souls .hint {
+  right: var(--m); bottom: calc(var(--m) * .9); display: flex; flex-direction: column; align-items: flex-end; gap: calc(var(--u) * .7); font-size: calc(var(--u) * 2.3);
+  letter-spacing: .03em; white-space: nowrap; color: var(--parch-hi); text-shadow: 0 0 calc(var(--u) * .4) #000, 0 0 calc(var(--u) * .9) #000000b3;
+}
+.souls .hint::before {
+  content: ''; position: absolute; z-index: -1; inset: calc(var(--u) * -2.4) calc(var(--u) * -4) calc(var(--u) * -2.6);
+  background: radial-gradient(closest-side, #000000a8, #00000059 60%, #0000);
+}
+/* a narrow picture has no room beside the bar */
+@media (max-aspect-ratio: 3/2) { .souls .hint { bottom: calc(var(--u) * 12.8); } }
+.souls .reticle { width: calc(var(--u) * 2.3); height: calc(var(--u) * 2.3); }
+.souls .hint .g, .souls .hint .w { display: inline-flex; align-items: center; gap: .4em; }
+.souls .hint .g { font-size: .92em; color: var(--parch); }
+
+/* ---- glyphs */
+.souls .gl { display: inline-block; height: 1.5em; vertical-align: middle; }
+.souls .gt { font: 600 9.8px 'Hud Text'; font-feature-settings: 'lnum'; text-anchor: middle; }
+.souls .gt.big { font-size: 13.2px; letter-spacing: 0; fill: var(--parch); }
+.souls .gl .edge { stroke: #c8a868; stroke-opacity: .66; }
+.souls .key {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 1.5em; height: 1.5em; padding: 0 .3em .04em;
+  border: var(--hl) solid; border-color: #c8a86899 #a88a5499 #80683c99; border-radius: .26em; background: #06050480; font-size: .92em; line-height: 1; color: var(--parch);
+  font-feature-settings: 'lnum'; letter-spacing: 0; vertical-align: middle;
+}
+.souls .key.wide { padding: 0 .5em .04em; }
+.souls .key.pill { border-radius: .8em; }
+.souls .plus { font-style: normal; opacity: .6; }
+.souls .tx { white-space: nowrap; }
+
+/* ---- title. The dark behind the letters ends above Oswald's crown, the dark at the sides beside his cloak */
+.souls .scrim {
+  inset: 0;
+  background: radial-gradient(48% 24% at 50% 9%, #000000c7, #0000009e 45%, #0000 100%),
+    linear-gradient(90deg, #000000db, #000000ad 16%, #0000008f 26%, #0000 36%, #0000 63%, #0000008f 73%, #000000ad 84%, #000000db),
+    linear-gradient(#0000 78%, #000000b8);
+}
+.souls .title { inset: 0; text-align: center; }
+.souls .tname {
+  position: absolute; left: 50%; top: calc(var(--u) * 3.4); width: calc(var(--u) * 92.8); height: calc(var(--u) * 17.32);
+  margin-left: calc(var(--u) * -46.4); background: url('/assets/ui/title.webp') center / 100% 100% no-repeat;
+}
+.souls .tsub {
+  position: absolute; left: 50%; top: calc(var(--u) * 22.6); transform: translateX(-50%); display: flex; align-items: center;
+  gap: calc(var(--u) * 2.4); white-space: nowrap; font: 500 calc(var(--u) * 3.1) / 1 'Hud Display', serif; letter-spacing: .34em; color: var(--gold);
+  text-shadow: 0 0 calc(var(--u) * 1) #000, 0 0 calc(var(--u) * .4) #000;
+}
+.souls .tsub span { margin-right: -.34em; }
+.souls .tsub .r { width: calc(var(--u) * 17); }
+.souls .foot { position: absolute; left: 4%; right: 4%; bottom: calc(var(--u) * 2.4); display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 2.2); }
+.souls .press {
+  font-size: calc(var(--u) * 2.9); letter-spacing: .22em; text-indent: .22em; line-height: 1.1;
+  font-variant-caps: all-small-caps; color: var(--parch-hi); text-shadow: 0 0 calc(var(--u) * .8) #000, 0 0 calc(var(--u) * 2) #000;
+}
+.souls .credits {
+  font-size: max(12px, var(--u) * 1.6); line-height: 1.35; letter-spacing: .02em; text-wrap: balance; color: var(--parch);
+  text-shadow: 0 0 calc(var(--u) * .5) #000, 0 0 calc(var(--u) * 1.2) #000;
+}
+
+/* ---- the controls, on the title and in the pause panel */
+.souls .list { width: calc(var(--u) * 43); font-size: calc(var(--u) * 2.05); text-align: center; text-shadow: 0 0 calc(var(--u) * .5) #000; }
+.souls .title .list { position: absolute; top: calc(var(--u) * 37); }
+.souls .title .list.pad { left: max(var(--m) * 1.1, 50% - var(--u) * 98); }
+.souls .title .list.kbm { right: max(var(--m) * 1.1, 50% - var(--u) * 98); }
+.souls .list h3 {
+  margin: 0 0 calc(var(--u) * .5); font: 500 calc(var(--u) * 1.85) / 1.2 'Hud Display', serif; letter-spacing: .2em; text-indent: .2em;
+  color: var(--gold);
+}
+.souls .list .row { display: flex; align-items: center; justify-content: space-between; height: calc(var(--u) * 3.62); }
+.souls .list .r { margin-bottom: calc(var(--u) * .5); }
+.souls .title .list.kbm .row { flex-direction: row-reverse; }
+.souls .row > i { flex: 1; height: var(--hl); margin: .25em 1em 0; background: linear-gradient(90deg, #8a714700, #8a714766 22%, #8a714766 78%, #8a714700); }
+.souls .act { color: #b9ae93; white-space: nowrap; }
+.souls .bind { display: inline-flex; align-items: center; gap: .42em; color: var(--parch); }
+
+/* ---- end of the fight. Nothing lies on the fallen: the words of a victory stand above the knight, those of a defeat below him */
+.souls .banner { left: 0; right: 0; top: 84%; height: 0; }
+.souls .banner.won { top: 24%; }
+.souls .band {
+  position: absolute; left: 0; right: 0; top: calc(var(--u) * -10); height: calc(var(--u) * 21);
+  background: linear-gradient(#0000, #00000070 30%, #00000094 52%, #00000070 72%, #0000);
+}
+.souls .word { position: absolute; left: 50%; top: 0; font: 500 calc(var(--u) * 9) / 1 'Hud Display', serif; }
+.souls .word > span { position: absolute; top: -.56em; left: 0; white-space: pre; will-change: transform; }
+.souls .probe { position: absolute; visibility: hidden; white-space: pre; letter-spacing: .07em; }
+.souls .word.win > span, .souls .word.lose > span {
+  padding: .1em .5em .32em .06em; margin: -.1em 0 0 -.06em; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-blend-mode: multiply; background-size: calc(var(--u) * 60) auto, auto;
+}
+.souls .word.win > span { background-image: url('/assets/ui/leaf.webp'), linear-gradient(#fbe8b4 14%, #edcb7c 34%, #cc9c49 52%, #a87630 62%, #d9b064 78%); }
+.souls .word.lose > span { background-image: url('/assets/ui/leaf.webp'), linear-gradient(#cf3a2a 14%, #b0231a 38%, #861410 60%, #a31d16 78%); }
+.souls .word > span:nth-child(3n) { background-position: 31% 20%, 0 0; }
+.souls .word > span:nth-child(3n+1) { background-position: 72% 66%, 0 0; }
+.souls .word > span:nth-child(4n+1) { background-position: 8% 90%, 0 0; }
+.souls .word.aura > span { background: none; color: transparent; }
+.souls .aura.win > span { text-shadow: 0 0 calc(var(--u) * 1.5) #ffc861b3, 0 0 calc(var(--u) * 4.2) #c97f1d; }
+.souls .aura.lose > span { text-shadow: 0 0 calc(var(--u) * 1.6) #d4231a99, 0 0 calc(var(--u) * 4.6) #8a100b; }
+.souls .banner .r { position: absolute; left: calc(50% - var(--u) * 52); width: calc(var(--u) * 104); }
+.souls .banner .r.top { top: calc(var(--u) * -9.2); }
+.souls .banner .r.bot { top: calc(var(--u) * 7.8); }
+.souls .prompt {
+  left: 0; right: 0; bottom: calc(var(--u) * 3.4); display: flex; justify-content: center; align-items: center; gap: calc(var(--u) * 1.4);
+  font-size: calc(var(--u) * 2.7); letter-spacing: .05em; color: var(--parch-hi);
+  text-shadow: 0 0 calc(var(--u) * .35) #000, 0 0 calc(var(--u) * .9) #000, 0 0 calc(var(--u) * 2.4) #000000cc;
+}
+.souls .prompt .g { font-size: .95em; color: var(--parch); filter: drop-shadow(0 0 calc(var(--u) * .35) #000); }
+
+/* ---- pause */
+.souls .pause {
+  inset: 0; display: flex; align-items: center; justify-content: center; outline: none; background: radial-gradient(80% 90% at 50% 50%, #050505d1, #000000eb);
+}
+.souls .pin { width: calc(var(--u) * 132); text-align: center; }
+.souls .pin h2 {
+  margin: 0 0 calc(var(--u) * 1.2); font: 500 calc(var(--u) * 4.6) / 1 'Hud Display', serif; letter-spacing: .3em; text-indent: .3em; color: var(--parch-hi);
+}
+.souls .cols { display: flex; justify-content: space-between; margin-top: calc(var(--u) * 3.6); text-align: left; }
+.souls .menu { width: calc(var(--u) * 72); font-size: calc(var(--u) * 2.5); }
+.souls .item {
+  position: relative; display: flex; align-items: center; height: calc(var(--u) * 5.6); padding: 0 calc(var(--u) * 1.6) 0 calc(var(--u) * 4.4); color: var(--parch); cursor: pointer;
+}
+.souls .item::before {
+  content: ''; position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, #c8a86800, #c8a86838 9%, #c8a8681f 55%, #c8a86800);
+  border: solid; border-width: var(--hl) 0; border-image: linear-gradient(90deg, #c8a86800, #dcbf8399 12%, #c8a8684d 60%, #c8a86800) 1;
+}
+.souls .item::after {
+  content: ''; position: absolute; left: calc(var(--u) * 1.8); top: calc(50% - var(--u) * .55); width: calc(var(--u) * 1.1); height: calc(var(--u) * 1.1); opacity: 0;
+  background: var(--lit); transform: rotate(45deg) scale(.86);
+}
+.souls .item.on { color: var(--parch-hi); }
+.souls .item.on::before, .souls .item.on::after { opacity: 1; }
+.souls .item.off { color: #6f6754; cursor: default; }
+.souls .lab { flex: 1; }
+.souls .slider { position: relative; width: calc(var(--u) * 26.4); height: calc(var(--u) * 4); touch-action: none; }
+.souls .strack, .souls .sfill { position: absolute; left: calc(var(--u) * 1.2); width: calc(var(--u) * 24); top: calc(50% - var(--hl)); height: calc(var(--hl) * 2); }
+.souls .strack { background: #6b5633; }
+.souls .sfill { background: linear-gradient(90deg, #a98850, #f0dcae); transform-origin: 0 50%; }
+.souls .knob { position: absolute; left: 0; top: calc(50% - var(--u) * 1.2); width: calc(var(--u) * 2.4); height: calc(var(--u) * 2.4); }
+.souls .val { width: calc(var(--u) * 6); text-align: right; font-feature-settings: 'lnum', 'tnum'; }
+.souls .words { display: flex; gap: calc(var(--u) * .4); margin-right: calc(var(--u) * -1.2); }
+.souls .words b { position: relative; padding: calc(var(--u) * .5) calc(var(--u) * 1.2); font-weight: 500; color: #8f866f; }
+.souls .words b:hover { color: var(--parch); }
+.souls .words b.on { color: var(--lit); }
+.souls .words b.on::after { content: ''; position: absolute; left: calc(var(--u) * 1.2); right: calc(var(--u) * 1.2); bottom: calc(var(--u) * .3); height: var(--hl); background: var(--gold); }
+.souls .note {
+  height: 2.7em; margin: calc(var(--u) * 1.8) 0 0 calc(var(--u) * 4.4); font: italic 400 calc(var(--u) * 2.15) / 1.35 'Hud Text', Georgia, serif; color: #b9ae93; text-wrap: balance;
+}
+.souls .keys { width: calc(var(--u) * 48); }
+.souls .keys .list { width: 100%; }
+.souls[data-device=mouse] .keys .pad, .souls[data-device=gamepad] .keys .kbm { display: none; }
+.souls .legend { display: flex; justify-content: center; gap: calc(var(--u) * 4.4); margin-top: calc(var(--u) * 3.4); font-size: calc(var(--u) * 2); color: var(--parch-dim); }
+.souls .legend > span, .souls .legend .g { display: inline-flex; align-items: center; gap: .4em; }
+.souls .legend > span { gap: .7em; }
+
+/* ---- place, letterbox, swap */
+.souls .skip {
+  right: var(--m); bottom: calc(var(--u) * 3.6); display: flex; align-items: center; gap: calc(var(--u) * .9); font-size: calc(var(--u) * 1.95);
+  letter-spacing: .06em;
+}
+.souls .place {
+  left: 0; right: 0; top: calc(var(--u) * 15.5); text-align: center; font: 500 calc(var(--u) * 4.3) / 1.3 'Hud Display', serif; letter-spacing: .1em;
+  color: var(--parch-hi); text-shadow: 0 0 calc(var(--u) * .9) #000, 0 0 calc(var(--u) * 3) #000;
+}
+.souls .place .r { width: calc(var(--u) * 62); margin: calc(var(--u) * .6) auto 0; }
+.souls .lbx { left: 0; right: 0; height: calc(var(--u) * 9.5); background: #000; }
+.souls .lbx.t { top: 0; }
+.souls .lbx.b { bottom: 0; }
+/* small and out of the way: the next blow may be on its way */
+.souls .caption {
+  left: var(--m); top: calc(var(--m) * .9); font: 500 calc(var(--u) * 2.2) / 1 'Hud Display', serif; letter-spacing: .16em; white-space: nowrap; color: var(--parch-hi);
+  text-shadow: 0 0 calc(var(--u) * .5) #000, 0 0 calc(var(--u) * 1.4) #000;
+}
+.souls .caption .r { width: 100%; min-width: calc(var(--u) * 22); margin-top: calc(var(--u) * .5); }
+.souls .flash { inset: 0; background: radial-gradient(90% 90% at 50% 50%, #ffe2a6, #b5752a 60%, #2a1505); }
+.souls .wipe { inset: 0; background: #000; }
+.souls .black { inset: 0; background: #000; }

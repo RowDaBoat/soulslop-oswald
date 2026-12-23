@@ -1,0 +1,38 @@
+{
+ "materials": {
+  "sword": {
+   "files": {
+    "normal": "art/weapons/tex/sword_normal.png",
+    "base": "art/weapons/tex/sword_base.png",
+    "orm": "art/weapons/tex/sword_orm.png"
+   },
+   "alpha": false,
+   "alphaMode": "OPAQUE",
+   "extras": {
+    "chrome": 1.0,
+    "detail": 0.15
+   },
+   "tile": null,
+   "double": false,
+   "emissive": 1.0
+  },
+  "sword_runes": {
+   "files": {
+    "normal": "art/weapons/tex/sword_runes_normal.png",
+    "base": "art/weapons/tex/sword_runes_base.png",
+    "orm": "art/weapons/tex/sword_runes_orm.png",
+    "emit": "art/weapons/tex/sword_runes_emit.png"
+   },
+   "alpha": false,
+   "alphaMode": "OPAQUE",
+   "extras": {
+    "glow": "blue",
+    "chrome": 0.8,
+    "detail": 0.0
+   },
+   "tile": null,
+   "double": false,
+   "emissive": 2.0
+  }
+ }
+}

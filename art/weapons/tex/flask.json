@@ -1,0 +1,58 @@
+{
+ "materials": {
+  "flask_glass": {
+   "files": {
+    "normal": "art/weapons/tex/flask_glass_normal.png",
+    "base": "art/weapons/tex/flask_glass_base.png",
+    "orm": "art/weapons/tex/flask_glass_orm.png",
+    "emit": "art/weapons/tex/flask_glass_emit.png"
+   },
+   "alpha": true,
+   "alphaMode": "BLEND",
+   "extras": {
+    "glow": "fire",
+    "chrome": 0.35,
+    "detail": 0.0
+   },
+   "tile": null,
+   "double": false,
+   "emissive": 1.2
+  },
+  "flask_liquid": {
+   "files": {
+    "normal": "art/weapons/tex/flask_liquid_normal.png",
+    "base": "art/weapons/tex/flask_liquid_base.png",
+    "orm": "art/weapons/tex/flask_liquid_orm.png",
+    "emit": "art/weapons/tex/flask_liquid_emit.png"
+   },
+   "alpha": false,
+   "alphaMode": "OPAQUE",
+   "extras": {
+    "glow": "fire",
+    "chrome": 0.0,
+    "detail": 0.0
+   },
+   "tile": null,
+   "double": false,
+   "emissive": 1.7
+  },
+  "flask": {
+   "files": {
+    "normal": "art/weapons/tex/flask_normal.png",
+    "base": "art/weapons/tex/flask_base.png",
+    "orm": "art/weapons/tex/flask_orm.png",
+    "emit": "art/weapons/tex/flask_emit.png"
+   },
+   "alpha": false,
+   "alphaMode": "OPAQUE",
+   "extras": {
+    "glow": "fire",
+    "chrome": 1.0,
+    "detail": 0.2
+   },
+   "tile": null,
+   "double": false,
+   "emissive": 2.0
+  }
+ }
+}

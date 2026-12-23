@@ -1,0 +1,405 @@
+{
+ "fps": 60,
+ "placeholder": true,
+ "clips": {
+  "idle": {
+   "duration": 2.4667,
+   "loop": true,
+   "speed": 0,
+   "events": []
+  },
+  "walk_f": {
+   "duration": 1.6333,
+   "loop": true,
+   "speed": 1.6,
+   "events": [
+    {
+     "t": 0.0327,
+     "n": "step_r"
+    },
+    {
+     "t": 0.8493,
+     "n": "step_l"
+    }
+   ]
+  },
+  "walk_b": {
+   "duration": 0.9667,
+   "loop": true,
+   "speed": 1.4,
+   "events": [
+    {
+     "t": 0.0193,
+     "n": "step_r"
+    },
+    {
+     "t": 0.5027,
+     "n": "step_l"
+    }
+   ]
+  },
+  "run_f": {
+   "duration": 1.1667,
+   "loop": true,
+   "speed": 3.6,
+   "events": [
+    {
+     "t": 0.0233,
+     "n": "step_r"
+    },
+    {
+     "t": 0.6067,
+     "n": "step_l"
+    }
+   ]
+  },
+  "strafe_l": {
+   "duration": 0.9667,
+   "loop": true,
+   "speed": 1.8,
+   "events": [
+    {
+     "t": 0.0193,
+     "n": "step_r"
+    },
+    {
+     "t": 0.5027,
+     "n": "step_l"
+    }
+   ]
+  },
+  "strafe_r": {
+   "duration": 0.9667,
+   "loop": true,
+   "speed": 1.8,
+   "events": [
+    {
+     "t": 0.0193,
+     "n": "step_r"
+    },
+    {
+     "t": 0.5027,
+     "n": "step_l"
+    }
+   ]
+  },
+  "light_1": {
+   "duration": 0.4167,
+   "loop": false,
+   "speed": 0,
+   "events": [
+    {
+     "t": 0.0,
+     "n": "track_on"
+    },
+    {
+     "t": 0.1417,
+     "n": "track_off"
+    },
+    {
+     "t": 0.1417,
+     "n": "whoosh"
+    },
+    {
+     "t": 0.1417,
+     "n": "trail_on"
+    },
+    {
+     "t": 0.1667,
+     "n": "hit_on"
+    },
+    {
+     "t": 0.2333,
+     "n": "hit_off"
+    },
+    {
+     "t": 0.2333,
+     "n": "trail_off"
+    },
+    {
+     "t": 0.275,
+     "n": "chain_open"
+    },
+    {
+     "t": 0.3583,
+     "n": "cancel"
+    }
+   ]
+  },
+  "light_2": {
+   "duration": 0.5333,
+   "loop": false,
+   "speed": 0,
+   "events": [
+    {
+     "t": 0.0,
+     "n": "track_on"
+    },
+    {
+     "t": 0.1813,
+     "n": "track_off"
+    },
+    {
+     "t": 0.1813,
+     "n": "whoosh"
+    },
+    {
+     "t": 0.1813,
+     "n": "trail_on"
+    },
+    {
+     "t": 0.2133,
+     "n": "hit_on"
+    },
+    {
+     "t": 0.2987,
+     "n": "hit_off"
+    },
+    {
+     "t": 0.2987,
+     "n": "trail_off"
+    },
+    {
+     "t": 0.352,
+     "n": "chain_open"
+    },
+    {
+     "t": 0.4587,
+     "n": "cancel"
+    }
+   ]
+  },
+  "light_3": {
+   "duration": 1.6667,
+   "loop": false,
+   "speed": 0,
+   "events": [
+    {
+     "t": 0.0,
+     "n": "track_on"
+    },
+    {
+     "t": 0.5667,
+     "n": "track_off"
+    },
+    {
+     "t": 0.5667,
+     "n": "whoosh"
+    },
+    {
+     "t": 0.5667,
+     "n": "trail_on"
+    },
+    {
+     "t": 0.6667,
+     "n": "hit_on"
+    },
+    {
+     "t": 0.9333,
+     "n": "hit_off"
+    },
+    {
+     "t": 0.9333,
+     "n": "trail_off"
+    },
+    {
+     "t": 1.1,
+     "n": "chain_open"
+    },
+    {
+     "t": 1.4333,
+     "n": "cancel"
+    }
+   ]
+  },
+  "heavy_1": {
+   "duration": 1.8667,
+   "loop": false,
+   "speed": 0,
+   "events": [
+    {
+     "t": 0.0,
+     "n": "track_on"
+    },
+    {
+     "t": 0.6347,
+     "n": "track_off"
+    },
+    {
+     "t": 0.6347,
+     "n": "whoosh"
+    },
+    {
+     "t": 0.6347,
+     "n": "trail_on"
+    },
+    {
+     "t": 0.7467,
+     "n": "hit_on"
+    },
+    {
+     "t": 1.0453,
+     "n": "hit_off"
+    },
+    {
+     "t": 1.0453,
+     "n": "trail_off"
+    },
+    {
+     "t": 1.232,
+     "n": "chain_open"
+    },
+    {
+     "t": 1.6053,
+     "n": "cancel"
+    }
+   ]
+  },
+  "heavy_2": {
+   "duration": 1.75,
+   "loop": false,
+   "speed": 0,
+   "events": [
+    {
+     "t": 0.0,
+     "n": "track_on"
+    },
+    {
+     "t": 0.595,
+     "n": "track_off"
+    },
+    {
+     "t": 0.595,
+     "n": "whoosh"
+    },
+    {
+     "t": 0.595,
+     "n": "trail_on"
+    },
+    {
+     "t": 0.7,
+     "n": "hit_on"
+    },
+    {
+     "t": 0.98,
+     "n": "hit_off"
+    },
+    {
+     "t": 0.98,
+     "n": "trail_off"
+    },
+    {
+     "t": 1.155,
+     "n": "chain_open"
+    },
+    {
+     "t": 1.505,
+     "n": "cancel"
+    }
+   ]
+  },
+  "block": {
+   "duration": 2.4667,
+   "loop": true,
+   "speed": 0,
+   "events": []
+  },
+  "block_hit": {
+   "duration": 0.8,
+   "loop": false,
+   "speed": 0,
+   "events": [
+    {
+     "t": 0.48,
+     "n": "cancel"
+    }
+   ]
+  },
+  "guard_break": {
+   "duration": 1.0333,
+   "loop": false,
+   "speed": 0,
+   "events": [
+    {
+     "t": 0.8783,
+     "n": "cancel"
+    }
+   ]
+  },
+  "parry": {
+   "duration": 0.8,
+   "loop": false,
+   "speed": 0,
+   "events": [
+    {
+     "t": 0.096,
+     "n": "parry_on"
+    },
+    {
+     "t": 0.36,
+     "n": "parry_off"
+    },
+    {
+     "t": 0.64,
+     "n": "cancel"
+    }
+   ]
+  },
+  "drink": {
+   "duration": 1.3,
+   "loop": false,
+   "speed": 0,
+   "events": [
+    {
+     "t": 0.715,
+     "n": "drink"
+    },
+    {
+     "t": 1.105,
+     "n": "cancel"
+    }
+   ]
+  },
+  "hit_light": {
+   "duration": 1.2,
+   "loop": false,
+   "speed": 0,
+   "events": [
+    {
+     "t": 0.84,
+     "n": "cancel"
+    }
+   ]
+  },
+  "hit_heavy": {
+   "duration": 0.8,
+   "loop": false,
+   "speed": 0,
+   "events": [
+    {
+     "t": 0.28,
+     "n": "thud"
+    },
+    {
+     "t": 0.72,
+     "n": "cancel"
+    }
+   ]
+  },
+  "death": {
+   "duration": 4.5833,
+   "loop": false,
+   "speed": 0,
+   "events": [
+    {
+     "t": 2.0625,
+     "n": "kneel"
+    },
+    {
+     "t": 3.4375,
+     "n": "thud"
+    }
+   ]
+  }
+ }
+}

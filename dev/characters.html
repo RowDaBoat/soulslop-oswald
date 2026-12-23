@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>characters</title><link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;background:#15171b;overflow:hidden;font:12px/1.45 ui-monospace,Menlo,monospace;color:#cfd3da}
+canvas{display:block}#film{position:fixed;inset:0;z-index:3;display:none}
+#ui{position:fixed;left:0;top:0;bottom:0;width:250px;overflow:auto;background:#0c0e12d9;padding:10px 12px;box-sizing:border-box;z-index:2}
+#ui h1{font-size:12px;margin:12px 0 4px;color:#e9b36a;font-weight:600}#ui label{display:flex;gap:6px;align-items:center;margin:2px 0;cursor:pointer}
+#ui input[type=range]{width:100%;margin:2px 0}#ui select,#ui button{font:inherit;background:#23272f;color:inherit;border:1px solid #3a404c;border-radius:3px;padding:3px 6px;margin:2px 2px 2px 0}
+#ui button.on{background:#6b4a1d;border-color:#c98f3d}#clips{display:flex;flex-wrap:wrap}#log{white-space:pre;color:#9aa3b2;font-size:11px;min-height:120px}
+#read{white-space:pre;font-size:11px}#report{position:fixed;left:262px;top:10px;right:10px;bottom:10px;overflow:auto;white-space:pre;background:#0c0e12f2;padding:14px;z-index:4;display:none}
+.ok{color:#7fd08a}.bad{color:#ff7b6b}
+</style>
+<div id="ui"></div><canvas id="film"></canvas><div id="report"></div><script type="module" src="./characters.ts"></script>

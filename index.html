@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#000000" />
+<meta name="description" content="One boss, one dungeon. Face Oswald, Gilded Dark Knight." />
+<title>Oswald, Gilded Dark Knight</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAALVBMVEVMaXEUCR/4sDBfUpD/5HAqF0DIcBiQiMh6NBA7LF7IGDDf4v//SDj/++j/qICswJcUAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAMxJREFUOMutk9sOhCAMRJkKBVT8/8/dlqq7XF7MOmlC6ZwUYsW5t0U0r+NavUdXsg2hB+7SWbct2Hu2jHzbwggp3wnaO7AaMADqM9xIkAE08Y3wpIAsE98hVbOUCqWxQWJSKSTigUBKrBJPlXoAIedFFLct6ppzQA+IewESHVAbxC8Q+xYIdkXypdgtiVsg4Qxm3JumwwLUiBFnGp4C675KKGDZAOzHKlGBY5d4fsSfgMMIYD7t60vyZJzNNMP4x9hAKyA2Zq/rR2++5g+V4QdhX2LHzwAAAABJRU5ErkJggg==" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/ui/fonts/cinzel.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/ui/fonts/ebgaramond-italic.woff2" />
+<!-- index.html is generated from src/ui/art/index.template.html by src/ui/art/build-boot.mjs: change the template, not index.html.
+     The loading screen is plain markup, so it is there before any script. src/ui/boot.ts drives --p (0..1) and removes it. -->
+<style>
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+canvas { display: block; }
+@font-face { font-family: 'Hud Display'; src: url('/assets/ui/fonts/cinzel.woff2') format('woff2'); font-weight: 400 700; font-display: block; }
+@font-face {
+  font-family: 'Hud Text'; src: url('/assets/ui/fonts/ebgaramond-italic.woff2') format('woff2'); font-weight: 400; font-style: italic;
+  font-display: block;
+}
+/* eight pixels to the em, see pixel-face.py */
+@font-face { font-family: 'Hud Arcade'; src: url('data:font/woff2;base64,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') format('woff2'); font-display: block; }
+
+/* --b = 1 % of the height, less on narrow screens. --q: one pixel of the retro pictures, a whole and even number of screen pixels, the letters there have half of it */
+#boot, #fail { --b: min(1vh, max(.667vw, 4.2px)); --q: max(2px, round(var(--b) * .74, 2px)); }
+#boot {
+  --p: 0; position: fixed; inset: 0; z-index: 20; overflow: hidden; background: #000; color: #cfc4a8; text-align: center;
+  user-select: none; -webkit-user-select: none; -webkit-font-smoothing: antialiased;
+}
+#boot .bs { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 42%, #14100b, #050403 60%, #000); }
+#boot .rose {
+  position: absolute; left: 50%; top: 41%; width: calc(var(--b) * 40); height: calc(var(--b) * 40);
+  margin: calc(var(--b) * -20) 0 0 calc(var(--b) * -20); overflow: visible;
+}
+#boot .halo {
+  position: absolute; left: 50%; top: 41%; width: calc(var(--b) * 84); height: calc(var(--b) * 84);
+  margin: calc(var(--b) * -42) 0 0 calc(var(--b) * -42); opacity: calc(.12 + .88 * var(--p));
+}
+#boot .halo i {
+  position: absolute; inset: 0; background: radial-gradient(closest-side, #ffab4633, #c25a141f 45%, #0000);
+  animation: bt 3.4s ease-in-out infinite alternate; will-change: opacity;
+}
+@keyframes bt { from { opacity: .55; } to { opacity: 1; } }
+/* twelve lights, lit one after the other: --i is the number of the light */
+#boot .petal {
+  fill: url(#bt-l); fill-opacity: clamp(0, var(--p) * 12 - var(--i), 1); stroke: #a98953; stroke-width: .75;
+  stroke-opacity: calc(.42 + .58 * clamp(0, var(--p) * 12 - var(--i), 1));
+}
+#boot .petal.o { fill: url(#bt-r); }
+#boot .lead { stroke: #0a0704; stroke-width: 1.15; }
+#boot .trac { stroke: #7a623a; stroke-width: .6; }
+#boot .hub { stroke: #a98953; stroke-width: .7; }
+#boot .r1 { stroke: #c8a868; stroke-width: .9; }
+#boot .r2 { stroke: #7a623a; stroke-width: .6; }
+#boot .ticks { stroke: #7a623a; stroke-width: .5; }
+#boot .arc { stroke: #ffe2a4; stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p)); transform: rotate(-90deg); }
+/* What is worth knowing before the first blow. Only opacities and shifts move on this screen: those the browser animates on its own, even while the page is busy with shaders for seconds */
+#boot .hints { position: absolute; left: 0; right: 0; top: 72.5%; }
+#boot .hints p {
+  position: absolute; left: 0; right: 0; top: 0; width: min(92%, calc(var(--b) * 116)); margin: 0 auto; font: italic 400 calc(var(--b) * 2.75) / 1.4 'Hud Text', Georgia, serif;
+  letter-spacing: .02em; text-wrap: balance; color: #cbbf9f; opacity: 0; animation: hint 54s linear infinite; will-change: opacity;
+}
+/* nine of them, six seconds each */
+@keyframes hint { 1.1%, 11.1% { opacity: 1; } 12.2%, 100% { opacity: 0; } }
+#boot kbd {
+  display: inline-block; min-width: .8em; padding: 0 .4em .06em; border: max(1px, calc(var(--b) * .1)) solid #a98953a6; border-radius: .26em; font: 500 .74em / 1.4 'Hud Display', Georgia, serif;
+  letter-spacing: .04em; vertical-align: .1em; color: #e4d8b8;
+}
+#boot .word {
+  position: absolute; left: 0; right: 0; bottom: calc(var(--b) * 9.4); font: 500 calc(var(--b) * 1.6) / 1 'Hud Display', Georgia, serif;
+  letter-spacing: .34em; text-indent: .34em; color: #b29a69;
+}
+#boot .size {
+  position: absolute; left: 0; right: 0; bottom: calc(var(--b) * 5.6 - 1em); font: italic 400 max(11px, calc(var(--b) * 1.9)) / 1 'Hud Text', Georgia, serif; font-feature-settings: 'lnum', 'tnum'; letter-spacing: .03em; color: #978a6b;
+}
+#boot .line {
+  position: absolute; left: 50%; bottom: calc(var(--b) * 7.2); width: calc(var(--b) * 46); height: max(1px, calc(var(--b) * .12));
+  margin-left: calc(var(--b) * -23); background: linear-gradient(90deg, #4d3e2400, #4d3e24 12%, #4d3e24 88%, #4d3e2400);
+}
+#boot .line b {
+  position: absolute; inset: 0; background: linear-gradient(90deg, #e8cf9a00, #e8cf9a 30%, #fff0cc); transform: scaleX(var(--p)); transform-origin: 0 50%;
+  box-shadow: 0 0 calc(var(--b) * 1.1) #ffb84a80;
+}
+/* the ember at the tip of the line breathes, however long a number stands */
+#boot .tip { position: absolute; left: 0; top: 50%; width: 0; height: 0; transform: translateX(calc(var(--p) * var(--b) * 46)); }
+#boot .tip i {
+  position: absolute; width: calc(var(--b) * 7); height: calc(var(--b) * 3.6); left: calc(var(--b) * -3.5); top: calc(var(--b) * -1.8);
+  background: radial-gradient(closest-side, #fff6dcf2, #ffc25c8c 14%, #ff9a2e33 45%, #0000); animation: tip 1.3s ease-in-out infinite alternate; will-change: transform, opacity;
+}
+@keyframes tip { from { opacity: .45; transform: scale(.7); } to { opacity: 1; transform: scale(1.12); } }
+
+/* the retro look */
+#boot .br { position: absolute; inset: 0; display: none; background: #0c0618; }
+#boot[data-style=retro] .bs { display: none; }
+#boot[data-style=retro] .br { display: block; }
+#boot .br img { position: absolute; image-rendering: pixelated; height: auto; }
+#boot .br .helm {
+  width: calc(var(--q) * 26); left: calc(round(down, 50%, 1px) - var(--q) * 26 / 2); top: calc(round(down, 38%, 1px) - var(--q) * 26);
+  animation: bh .8s steps(2, jump-none) infinite alternate;
+}
+@keyframes bh { to { transform: translateY(var(--q)); } }
+#boot .br .now {
+  width: calc(var(--q) * 89); left: calc(round(down, 50%, 1px) - var(--q) * 44); top: calc(round(down, 38%, 1px) + var(--q) * 5);
+}
+#boot .cells {
+  position: absolute; left: calc(round(down, 50%, 1px) - var(--q) * 44); top: calc(round(down, 38%, 1px) + var(--q) * 18);
+  width: calc(var(--q) * 85); height: calc(var(--q) * 6); padding: var(--q); border: var(--q) solid; border-color: #ffe470 #c87018 #7a3410 #f8b030;
+  outline: var(--q) solid #14091f; background: #1c1030;
+}
+/* 17 cells of 4 pixels, with a gap of one pixel. The next one blinks */
+#boot .cells::after {
+  content: ''; position: absolute; left: calc(var(--q) + round(down, var(--p) * 17, 1) * 5 * var(--q)); top: var(--q); width: calc(var(--q) * 4); height: calc(var(--q) * 6);
+  background: #7a2438; animation: next .8s steps(2, jump-none) infinite alternate; will-change: opacity;
+}
+@keyframes next { from { opacity: 0; } }
+#boot .cells i {
+  display: block; height: 100%; width: calc(round(down, var(--p) * 17, 1) / 17 * 100%);
+  background: linear-gradient(#ffb8a0 0 var(--q), #ff6850 0 calc(var(--q) * 2), #ff4038 0 calc(var(--q) * 4), #d01c38 0 calc(var(--q) * 5), #8a0c30 0);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(var(--q) * 4), #0000 0 calc(var(--q) * 5));
+  mask: repeating-linear-gradient(90deg, #000 0 calc(var(--q) * 4), #0000 0 calc(var(--q) * 5));
+}
+#boot[data-style=retro] .hints p, #boot[data-style=retro] .word, #boot[data-style=retro] .size { font: 400 calc(var(--q) * 4) / 1.5 'Hud Arcade', ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; text-indent: 0; bottom: auto; color: #d8dcff; -webkit-font-smoothing: none; }
+#boot[data-style=retro] .word { top: calc(round(down, 38%, 1px) + var(--q) * 32); color: #a0f0ff; }
+#boot[data-style=retro] .size { top: calc(round(down, 38%, 1px) + var(--q) * 38.5); color: #9c98c4; }
+#boot[data-style=retro] .hints { top: 80%; }
+#boot[data-style=retro] .hints p { width: min(92%, 37em); }
+#boot[data-style=retro] kbd { padding: calc(var(--q) * .5) calc(var(--q) * 1) 0; border: 0; border-radius: 0; background: #f0f0ff; box-shadow: 0 calc(var(--q) * .5) #9c98b8; font: inherit; line-height: 1; vertical-align: baseline; color: #14091f; }
+
+/* ---- The page of the last resort: why there is no picture (any more), in plain words, and one button. It lies over everything and needs nothing of the game */
+#fail {
+  position: fixed; inset: 0; z-index: 40; display: flex; overflow: auto; cursor: auto; text-align: center;
+  background: radial-gradient(70% 70% at 50% 46%, #0d0a07f2, #050403f7 60%, #000); color: #cfc4a8; font: italic 400 max(15px, calc(var(--b) * 2.6)) / 1.5 'Hud Text', Georgia, serif; -webkit-font-smoothing: antialiased;
+}
+#fail[hidden] { display: none; }
+#fail .in { max-width: 34em; margin: auto; padding: 2em 1.6em; }
+#fail h1 { margin: 0; font: 500 1.9em / 1.2 'Hud Display', Georgia, serif; letter-spacing: .08em; color: #f3ead3; }
+#fail .rule { height: max(1px, calc(var(--b) * .12)); margin: 1.1em auto 1.3em; max-width: 22em; background: linear-gradient(90deg, #c8a86800, #ecd7a4, #c8a86800); }
+#fail p { margin: 0 0 .8em; text-wrap: balance; }
+#fail p.how { color: #e4d3a8; }
+#fail button {
+  margin: 1em 0 1.6em; padding: .55em 1.5em .6em; border: max(1px, calc(var(--b) * .12)) solid #c8a868; border-radius: 0; background: #c8a8681f; font: 500 .84em / 1.3 'Hud Display', Georgia, serif; letter-spacing: .1em;
+  color: #f3ead3; cursor: pointer;
+}
+#fail button:hover, #fail button:focus-visible { background: #c8a86847; outline: none; box-shadow: 0 0 1.2em #ffb84a4d; }
+#fail small:empty { display: none; }
+#fail small { display: block; font-size: .7em; letter-spacing: .02em; color: #978a6b; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+#fail[data-style=retro] { --q: calc(var(--f) / 4); --f: max(8px, round(calc(var(--b) * 2.1), 8px)); background: #0c0618e6; font: 400 var(--f) / 1.75 'Hud Arcade', ui-monospace, Menlo, Consolas, monospace; color: #d8dcff; -webkit-font-smoothing: none; }
+#fail[data-style=retro] .in {
+  max-width: 38em; padding: 2em 2em 1.5em; background: linear-gradient(#2c3a98, #161a54); border: var(--q) solid; border-color: #f8b030 #c87018 #c87018 #f8b030; box-shadow: 0 0 0 var(--q) #14091f, inset 0 0 0 var(--q) #14091f;
+}
+#fail[data-style=retro] h1 { font: 400 2em / 1.3 'Hud Arcade', monospace; letter-spacing: 0; color: #ffe470; text-shadow: 0 calc(var(--q) * .5) #b85410; }
+#fail[data-style=retro] .rule { height: calc(var(--q) * .5); background: #c87018; }
+#fail[data-style=retro] p.how { color: #a0f0ff; }
+#fail[data-style=retro] button { border: 0; background: #f0f0ff; box-shadow: 0 calc(var(--q) * 1) #9c98b8; font: inherit; line-height: 1.4; color: #14091f; }
+#fail[data-style=retro] button:hover, #fail[data-style=retro] button:focus-visible { background: #ffe470; box-shadow: 0 calc(var(--q) * 1) #c87018; }
+#fail[data-style=retro] small { font-size: 1em; color: #a8a4d0; }
+@media (max-aspect-ratio: 3/4) { #fail[data-style=retro] { --f: 16px; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="boot" data-style="souls" role="status" aria-label="Loading">
+<div class="bs">
+<div class="halo"><i></i></div>
+<svg class="rose" viewBox="-104 -104 208 208" aria-hidden="true">
+<defs>
+<radialGradient id="bt-l" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="82"><stop offset=".3" stop-color="#fff0be"/><stop offset=".5" stop-color="#f6b64c"/>
+<stop offset=".78" stop-color="#b9681a"/><stop offset="1" stop-color="#6b330b"/></radialGradient>
+<radialGradient id="bt-r" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="82"><stop offset=".3" stop-color="#ffc58a"/><stop offset=".5" stop-color="#e0482a"/>
+<stop offset=".78" stop-color="#8f1712"/><stop offset="1" stop-color="#4a0a0a"/></radialGradient>
+</defs>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round"><g class="lights"><path class="petal" style="--i:0" d="M-5.2 -26.49L-14.06 -64.49A17 17 0 0 1 0 -80.5A17 17 0 0 1 14.06 -64.49L5.2 -26.49A27 27 0 0 0 -5.2 -26.49Z"/><path class="petal o" style="--i:1" d="M8.75 -25.54L20.07 -62.88A17 17 0 0 1 40.25 -69.72A17 17 0 0 1 44.42 -48.82L17.75 -20.35A27 27 0 0 0 8.75 -25.54Z"/><path class="petal" style="--i:2" d="M20.35 -17.75L48.82 -44.42A17 17 0 0 1 69.72 -40.25A17 17 0 0 1 62.88 -20.07L25.54 -8.75A27 27 0 0 0 20.35 -17.75Z"/><path class="petal o" style="--i:3" d="M26.49 -5.2L64.49 -14.06A17 17 0 0 1 80.5 0A17 17 0 0 1 64.49 14.06L26.49 5.2A27 27 0 0 0 26.49 -5.2Z"/><path class="petal" style="--i:4" d="M25.54 8.75L62.88 20.07A17 17 0 0 1 69.72 40.25A17 17 0 0 1 48.82 44.42L20.35 17.75A27 27 0 0 0 25.54 8.75Z"/><path class="petal o" style="--i:5" d="M17.75 20.35L44.42 48.82A17 17 0 0 1 40.25 69.72A17 17 0 0 1 20.07 62.88L8.75 25.54A27 27 0 0 0 17.75 20.35Z"/><path class="petal" style="--i:6" d="M5.2 26.49L14.06 64.49A17 17 0 0 1 0 80.5A17 17 0 0 1 -14.06 64.49L-5.2 26.49A27 27 0 0 0 5.2 26.49Z"/><path class="petal o" style="--i:7" d="M-8.75 25.54L-20.07 62.88A17 17 0 0 1 -40.25 69.72A17 17 0 0 1 -44.42 48.82L-17.75 20.35A27 27 0 0 0 -8.75 25.54Z"/><path class="petal" style="--i:8" d="M-20.35 17.75L-48.82 44.42A17 17 0 0 1 -69.72 40.25A17 17 0 0 1 -62.88 20.07L-25.54 8.75A27 27 0 0 0 -20.35 17.75Z"/><path class="petal o" style="--i:9" d="M-26.49 5.2L-64.49 14.06A17 17 0 0 1 -80.5 0A17 17 0 0 1 -64.49 -14.06L-26.49 -5.2A27 27 0 0 0 -26.49 5.2Z"/><path class="petal" style="--i:10" d="M-25.54 -8.75L-62.88 -20.07A17 17 0 0 1 -69.72 -40.25A17 17 0 0 1 -48.82 -44.42L-20.35 -17.75A27 27 0 0 0 -25.54 -8.75Z"/><path class="petal o" style="--i:11" d="M-17.75 -20.35L-44.42 -48.82A17 17 0 0 1 -40.25 -69.72A17 17 0 0 1 -20.07 -62.88L-8.75 -25.54A27 27 0 0 0 -17.75 -20.35Z"/></g><path class="lead" d="M-8.1 -40.19L0 -47L8.1 -40.19M-11.5 -54.81L0 -62L11.5 -54.81M0 -47L0 -56M0 -62L0 -80M-14.55 -68.47L14.55 -68.47M13.08 -38.86L23.5 -40.7L27.11 -30.75M17.44 -53.21L31 -53.69L37.36 -41.71M23.5 -40.7L28 -48.5M31 -53.69L40 -69.28M21.63 -66.57L46.84 -52.02M30.75 -27.11L40.7 -23.5L38.86 -13.08M41.71 -37.36L53.69 -31L53.21 -17.44M40.7 -23.5L48.5 -28M53.69 -31L69.28 -40M52.02 -46.84L66.57 -21.63M40.19 -8.1L47 0L40.19 8.1M54.81 -11.5L62 0L54.81 11.5M47 0L56 0M62 0L80 0M68.47 -14.55L68.47 14.55M38.86 13.08L40.7 23.5L30.75 27.11M53.21 17.44L53.69 31L41.71 37.36M40.7 23.5L48.5 28M53.69 31L69.28 40M66.57 21.63L52.02 46.84M27.11 30.75L23.5 40.7L13.08 38.86M37.36 41.71L31 53.69L17.44 53.21M23.5 40.7L28 48.5M31 53.69L40 69.28M46.84 52.02L21.63 66.57M8.1 40.19L0 47L-8.1 40.19M11.5 54.81L0 62L-11.5 54.81M0 47L0 56M0 62L0 80M14.55 68.47L-14.55 68.47M-13.08 38.86L-23.5 40.7L-27.11 30.75M-17.44 53.21L-31 53.69L-37.36 41.71M-23.5 40.7L-28 48.5M-31 53.69L-40 69.28M-21.63 66.57L-46.84 52.02M-30.75 27.11L-40.7 23.5L-38.86 13.08M-41.71 37.36L-53.69 31L-53.21 17.44M-40.7 23.5L-48.5 28M-53.69 31L-69.28 40M-52.02 46.84L-66.57 21.63M-40.19 8.1L-47 0L-40.19 -8.1M-54.81 11.5L-62 0L-54.81 -11.5M-47 0L-56 0M-62 0L-80 0M-68.47 14.55L-68.47 -14.55M-38.86 -13.08L-40.7 -23.5L-30.75 -27.11M-53.21 -17.44L-53.69 -31L-41.71 -37.36M-40.7 -23.5L-48.5 -28M-53.69 -31L-69.28 -40M-66.57 -21.63L-52.02 -46.84M-27.11 -30.75L-23.5 -40.7L-13.08 -38.86M-37.36 -41.71L-31 -53.69L-17.44 -53.21M-23.5 -40.7L-28 -48.5M-31 -53.69L-40 -69.28M-46.84 -52.02L-21.63 -66.57"/>
+<path class="trac" d="M20.69 -81.45A2.7 2.7 0 1 1 22.81 -80.89A2.7 2.7 0 1 1 21.26 -79.34A2.7 2.7 0 1 1 20.69 -81.45ZM58.65 -60.19A2.7 2.7 0 1 1 60.19 -58.65A2.7 2.7 0 1 1 58.08 -58.08A2.7 2.7 0 1 1 58.65 -60.19ZM80.89 -22.81A2.7 2.7 0 1 1 81.45 -20.69A2.7 2.7 0 1 1 79.34 -21.26A2.7 2.7 0 1 1 80.89 -22.81ZM81.45 20.69A2.7 2.7 0 1 1 80.89 22.81A2.7 2.7 0 1 1 79.34 21.26A2.7 2.7 0 1 1 81.45 20.69ZM60.19 58.65A2.7 2.7 0 1 1 58.65 60.19A2.7 2.7 0 1 1 58.08 58.08A2.7 2.7 0 1 1 60.19 58.65ZM22.81 80.89A2.7 2.7 0 1 1 20.69 81.45A2.7 2.7 0 1 1 21.26 79.34A2.7 2.7 0 1 1 22.81 80.89ZM-20.69 81.45A2.7 2.7 0 1 1 -22.81 80.89A2.7 2.7 0 1 1 -21.26 79.34A2.7 2.7 0 1 1 -20.69 81.45ZM-58.65 60.19A2.7 2.7 0 1 1 -60.19 58.65A2.7 2.7 0 1 1 -58.08 58.08A2.7 2.7 0 1 1 -58.65 60.19ZM-80.89 22.81A2.7 2.7 0 1 1 -81.45 20.69A2.7 2.7 0 1 1 -79.34 21.26A2.7 2.7 0 1 1 -80.89 22.81ZM-81.45 -20.69A2.7 2.7 0 1 1 -80.89 -22.81A2.7 2.7 0 1 1 -79.34 -21.26A2.7 2.7 0 1 1 -81.45 -20.69ZM-60.19 -58.65A2.7 2.7 0 1 1 -58.65 -60.19A2.7 2.7 0 1 1 -58.08 -58.08A2.7 2.7 0 1 1 -60.19 -58.65ZM-22.81 -80.89A2.7 2.7 0 1 1 -20.69 -81.45A2.7 2.7 0 1 1 -21.26 -79.34A2.7 2.7 0 1 1 -22.81 -80.89Z"/>
+<circle class="r1" r="98.5"/><circle class="r2" r="92.4"/><path class="ticks" d="M0 -94L0 -97M9.95 -94.68L10.14 -96.47M19.79 -93.12L20.17 -94.88M29.42 -90.54L29.97 -92.25M38.72 -86.97L39.45 -88.61M47 -81.41L48.5 -84M55.96 -77.02L57.02 -78.47M63.7 -70.75L64.91 -72.09M70.75 -63.7L72.09 -64.91M77.02 -55.96L78.47 -57.02M81.41 -47L84 -48.5M86.97 -38.72L88.61 -39.45M90.54 -29.42L92.25 -29.97M93.12 -19.79L94.88 -20.17M94.68 -9.95L96.47 -10.14M94 0L97 0M94.68 9.95L96.47 10.14M93.12 19.79L94.88 20.17M90.54 29.42L92.25 29.97M86.97 38.72L88.61 39.45M81.41 47L84 48.5M77.02 55.96L78.47 57.02M70.75 63.7L72.09 64.91M63.7 70.75L64.91 72.09M55.96 77.02L57.02 78.47M47 81.41L48.5 84M38.72 86.97L39.45 88.61M29.42 90.54L29.97 92.25M19.79 93.12L20.17 94.88M9.95 94.68L10.14 96.47M0 94L0 97M-9.95 94.68L-10.14 96.47M-19.79 93.12L-20.17 94.88M-29.42 90.54L-29.97 92.25M-38.72 86.97L-39.45 88.61M-47 81.41L-48.5 84M-55.96 77.02L-57.02 78.47M-63.7 70.75L-64.91 72.09M-70.75 63.7L-72.09 64.91M-77.02 55.96L-78.47 57.02M-81.41 47L-84 48.5M-86.97 38.72L-88.61 39.45M-90.54 29.42L-92.25 29.97M-93.12 19.79L-94.88 20.17M-94.68 9.95L-96.47 10.14M-94 0L-97 0M-94.68 -9.95L-96.47 -10.14M-93.12 -19.79L-94.88 -20.17M-90.54 -29.42L-92.25 -29.97M-86.97 -38.72L-88.61 -39.45M-81.41 -47L-84 -48.5M-77.02 -55.96L-78.47 -57.02M-70.75 -63.7L-72.09 -64.91M-63.7 -70.75L-64.91 -72.09M-55.96 -77.02L-57.02 -78.47M-47 -81.41L-48.5 -84M-38.72 -86.97L-39.45 -88.61M-29.42 -90.54L-29.97 -92.25M-19.79 -93.12L-20.17 -94.88M-9.95 -94.68L-10.14 -96.47"/><circle class="r2" r="22.5"/>
+<path class="hub" d="M3 5.2A5 5 0 1 1 -3 5.2A5 5 0 1 1 -6.01 0A5 5 0 1 1 -3 -5.2A5 5 0 1 1 3 -5.2A5 5 0 1 1 6.01 0A5 5 0 1 1 3 5.2Z"/><circle class="r2" r="3.4"/></g>
+<circle class="arc" r="98.5" fill="none" pathLength="1"/>
+</svg>
+<div class="line"><b></b><span class="tip"><i></i></span></div>
+</div>
+<div class="br"><img class="helm" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAcCAMAAABIzV/hAAAALVBMVEVMaXEUCR/4sDBfUpD/5HAqF0DIcBiQiMh6NBA7LF7IGDDf4v//SDj/++j/qICswJcUAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAL9JREFUKM+dktsOwyAMQ3EKAdqy///cJYRr91LNskTqQxAKdW4RkXsIffUeewTCE/UI3gqw92wVjT3GJBjFOJg1giEoYbiVkSHaiDFPimTZiEOqcSkVp7UpMakUi3hhSIlVkqrSRAg5H6J4XVHXnAMmkrwj8UC1KU4UZxuCXYJ8KXYP4o4SmpkxPlrXAVTHiFaGN+i8T7EiqxZ0f05xRZ9b/O7AP5DDL8LzTfo0eBv9NvmwvqUNvyIB2P/gRS36Ao7FB2Fc2jdyAAAAAElFTkSuQmCC" /><img class="now" alt="Now loading" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFkAAAAKCAMAAADozwLEAAAAG1BMVEVMaXEUCR/4qCj/++j/yDy4VBD/5HDgfBj/87DId7toAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAALpJREFUKM+1UkkSwzAIQ3bc5P8vLqtM0vZYxiCBsE4INARfQjKKc4z+RfpfuSmYU8HKtHA6rdA5OHUnYCtB5vZJRXBdF7TYK/RC5+DUa7cyp/SpoeClgXiSGE05B+86Om6JPul8HPq8VINoyjl414G2f5NSP3wyBjSHoTcjYjsH/9DtX2iUcJvjPJVp2RhJZxfwZQ9PCRzaf6wVRXMZIJPOKwVC7GdLnT6pyPOepbLf8/PU+9X/vOe/xRtxWAcFXmnVDAAAAABJRU5ErkJggg==" /><div class="cells"><i></i></div></div>
+<div class="hints" aria-hidden="true"></div>
+<div class="word">Loading</div>
+<div class="size"></div>
+</div>
+<div id="fail" hidden data-ui="fail" role="alertdialog" aria-labelledby="fail-h" aria-describedby="fail-p">
+<div class="in"><h1 id="fail-h"></h1><div class="rule"></div><div id="fail-p"></div><button type="button">Load the page again</button><small></small></div>
+</div>
+<noscript><style>#boot { display: none; } .ns { margin: 40vh 2em 0; text-align: center; font: 20px/1.5 Georgia, serif; color: #cfc4a8; }</style><p class="ns">This game needs JavaScript.</p></noscript>
+<script>
+/* old syntax on purpose: a browser that is too old for the game still gets to read why */
+(function () {
+  var b = document.getElementById('boot'), hints = [
+    'Tap <kbd>Shift</kbd> to lock on to Oswald. Hold it, and a right click becomes a heavy blow, a left click a parry.',
+    'Parry as the mace comes down, not while it rises. It leaves him wide open.',
+    'His circlets can be parried. Each one flies back at the king who threw it.',
+    'They gilded his armour when the blood would no longer wash out of the iron.',
+    'A raised shield takes most of a blow. It breaks when your stamina is gone.',
+    'A potion gives back half of your life, but it takes a moment. Drink when he is far away.',
+    'He does not guard the door. He waits for it to open.',
+    'Wounded below half, he roars. From then on everything comes faster.',
+    '<kbd>F1</kbd> or <kbd>T</kbd> changes the look of the whole world, at any time.'
+  ], box = b.querySelector('.hints'), first = 0, i, p;
+  if (/[?&]style=retro/.test(location.search)) b.setAttribute('data-style', 'retro');
+  /* the controls at the first visit, after that a visit begins where the last one did not get to */
+  try { first = (Number(localStorage.getItem('oswald.visits')) || 0) * 3; localStorage.setItem('oswald.visits', String(first / 3 + 1)); } catch (e) { /* no storage: always from the start */ }
+  for (i = 0; i < hints.length; i++) {
+    p = document.createElement('p'); p.innerHTML = hints[(first + i) % hints.length]; p.style.animationDelay = i * 6 - .6 + 's'; box.appendChild(p);
+  }
+
+  /* What is wrong, in words for people who play. The cause as the program names it stands small below, unless the words have said it already */
+  function words(kind, detail) {
+    var ua = navigator.userAgent, how;
+    if (kind === 'lost') return ['The light has gone out', 'The graphics card has taken the picture away from the game. That happens when the computer was asleep or when another program needs all of its memory.', 'The gate opens again as soon as the page is loaded.'];
+    if (kind === 'assets') return ['The way down is blocked', 'A part of the game has not arrived. Most of the time the connection was only gone for a moment.', 'The browser keeps most of what is already here.'];
+    if (kind !== 'nogpu') return ['The bells have stopped', 'The game has run into a fault of its own and cannot go on.', 'Loading the page again helps most of the time.'];
+    if (/https/.test(detail)) return ['The undercroft stays shut', 'This game draws with WebGPU, and browsers only give it to pages with a secure address.', 'Open the same address with https:// in front.'];
+    if (navigator.gpu) return ['The undercroft stays shut', 'This game draws with WebGPU. Your browser knows it, but finds no graphics card to use it with.', 'Switch on \u201cgraphics acceleration\u201d in the settings of the browser, under \u201cSystem\u201d, and start the browser again. A new driver for the graphics card can help, too.'];
+    how = /firefox|fxios/i.test(ua) ? 'In Firefox elsewhere: open about:config, set dom.webgpu.enabled to true and start Firefox again.'
+      : /safari/i.test(ua) && !/chrom|crios|edg|android/i.test(ua) ? 'In Safari 18: Settings, Advanced, \u201cShow features for web developers\u201d, then switch on WebGPU under \u201cFeature Flags\u201d.'
+      : /linux/i.test(ua) && !/android/i.test(ua) ? 'On Linux: open chrome://flags, switch on \u201cUnsafe WebGPU Support\u201d and start the browser again.' : '';
+    return ['The undercroft stays shut', 'This game draws with WebGPU, and this browser does not have it.', 'Chrome and Edge have it from version 113 on, Safari from 26, Firefox from 141 on Windows and from 147 on Macs with an Apple chip.', how];
+  }
+
+  /* The game calls it with the event "failure", the lines below when there is no game yet. The first cause is the true one */
+  window.__fail = function (kind, detail, look) {
+    var f = document.getElementById('fail'), w, t; if (!f.hidden) return;
+    w = words(kind, String(detail || '')); look = look || b.getAttribute('data-style'); f.setAttribute('data-style', look); t = f.querySelector('#fail-p');
+    f.querySelector('h1').textContent = look === 'retro' ? 'OUT OF ORDER' : w[0];
+    for (i = 1; i < w.length; i++) if (w[i]) { p = document.createElement('p'); p.textContent = w[i]; if (i === w.length - 1) p.className = 'how'; t.appendChild(p); }
+    f.querySelector('small').textContent = kind === 'nogpu' ? '' : String(detail || '').slice(0, 200); f.querySelector('button').onclick = function () { location.reload(); };
+    document.documentElement.style.cursor = ''; if (b.parentNode) b.parentNode.removeChild(b); f.hidden = false; f.querySelector('button').focus();
+  };
+  /* A fault need not be the end: it is told when nothing on the loading screen has moved for a while */
+  function stuck(e) {
+    var at = b.style.getPropertyValue('--p'); setTimeout(function () { if (b.parentNode && b.style.getPropertyValue('--p') === at) window.__fail('error', e && e.message || e); }, 6000);
+  }
+  addEventListener('unhandledrejection', function (e) { stuck(e.reason); });
+  addEventListener('error', function (e) {
+    var t = e.target;
+    if (e.message) stuck(e.message);
+    else if (t && t.tagName === 'SCRIPT' && b.parentNode) window.__fail('assets', String(t.src).replace(/^.*\//, ''));
+  }, true);
+  /* nothing of the game has to arrive for this answer */
+  if (!navigator.gpu) window.__fail('nogpu', window.isSecureContext === false ? 'https' : '');
+})();
+</script>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

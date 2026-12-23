@@ -1,0 +1,4 @@
+/* The retro look is two small canvases blown up by whole device pixels. */
+.retro .px { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+.retro .touch { position: absolute; inset: 0; outline: none; }
+.retro .touch > div { position: absolute; cursor: pointer; touch-action: none; }

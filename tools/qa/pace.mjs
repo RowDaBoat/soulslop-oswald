@@ -1,0 +1,16 @@
+// How evenly the game runs, in real time, while a bot fights: length of the frames in both looks, and the hitch when the look is swapped. Only meaningful while nothing else uses the machine,
+// so the load of the machine is printed with the result.
+//   node tools/qa/pace.mjs [--size 2560x1440] [--seconds 20] [--quality high] [--max 25]     --max: longest frame in ms that still counts as smooth
+import os from 'node:os'; import { ensureServer, launch, open } from '../lib/browser.mjs';
+const a = {}; for (let i = 2; i < process.argv.length; i += 2) a[process.argv[i].slice(2)] = process.argv[i + 1];
+const [W, H] = (a.size ?? '2560x1440').split('x').map(Number), S = Number(a.seconds ?? 20), MAX = Number(a.max ?? 25); await ensureServer(); const b = await launch(); let bad = 0;
+const at = (l, p) => l.length ? [...l].sort((x, y) => x - y)[Math.min(l.length - 1, Math.floor(p * l.length))] : 0, f = x => x.toFixed(1);
+try {
+  const p = await open(b, `/?dev=1&skip=1&bot=good&seed=7${a.quality ? '&quality=' + a.quality : ''}`, { width: W, height: H, quiet: true, timeout: 120000 });
+  await p.evaluate(() => { window.FRAMES = []; let last = 0; const tick = t => { if (last) window.FRAMES.push([t, t - last]); last = t; requestAnimationFrame(tick); }; requestAnimationFrame(tick); /* a dead fighter would end the measurement */ setInterval(() => window.__game.set({ playerHp: 800, bossHp: 2100, potions: 5 }), 400); });
+  const key = () => p.evaluate(() => { for (const t of ['keydown', 'keyup']) document.body.dispatchEvent(new KeyboardEvent(t, { code: 'F1', key: 'F1', bubbles: true, cancelable: true })); return performance.now(); }), style = () => p.evaluate(() => window.__game.state().style), take = (from, to = 1e12) => p.evaluate(([a, z]) => window.FRAMES.filter(x => x[0] > a && x[0] < z).map(x => x[1]), [from, to]), now = () => p.evaluate(() => performance.now());
+  await p.waitForTimeout(5000); console.log(`${W}x${H}, load of the machine ${os.loadavg()[0].toFixed(1)} on ${os.cpus().length} cores`);
+  for (let k = 0; k < 2; k++) { const t = await now(); await p.waitForTimeout(S * 1000); const l = await take(t), long = l.filter(x => x > MAX).length; if (long > S / 10 || at(l, .5) > 17.5) bad++; console.log(`${(await style()).padEnd(6)} ${l.length} frames in ${S} s: middle ${f(at(l, .5))} ms, 95 % below ${f(at(l, .95))}, 99 % below ${f(at(l, .99))}, longest ${f(at(l, 1))}, above ${MAX} ms: ${long}`); await key(); await p.waitForTimeout(1200); }
+  const hits = []; for (let k = 0; k < 10; k++) { await p.waitForTimeout(900); const t = await key(); await p.waitForTimeout(700); const l = await take(t, t + 600); hits.push(Math.max(...l)); } console.log(`ten swaps of the look: longest frame of each ${hits.map(x => x.toFixed(0)).join(' ')} ms`); if (Math.max(...hits) > 50) bad++;
+  const m = await p.evaluate(() => { const i = window.__game.world.renderer.info.memory; return [i.geometries, i.textures]; }); console.log(`${m[0]} geometries, ${m[1]} textures; resolution scale ${JSON.stringify(await p.evaluate(() => window.__game.world.render.scale ?? null))}`); if (p.errors.length) { bad++; console.log(p.errors.slice(0, 4).join('\n')); } await p.context().close();
+} finally { await b.close(); } process.exit(bad ? 1 : 0);

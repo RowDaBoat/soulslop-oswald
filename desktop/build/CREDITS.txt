@@ -1,0 +1,11 @@
+OSWALD, GILDED DARK KNIGHT
+
+Music: "Juggernaut" and "Fate and Fortune" by Scott Buckley, released under CC-BY 4.0,
+www.scottbuckley.com.au. Shortened, rearranged into loops, equalised and mastered for this game.
+https://creativecommons.org/licenses/by/4.0/
+
+Voices: "11 male human pain/death sounds" and "15 monster grunt/pain/death sounds" by
+Michel Baradari, CC-BY 3.0, https://opengameart.org. Pitched, filtered and layered with other sounds.
+https://creativecommons.org/licenses/by/3.0/
+
+The other recordings are in the public domain (CC0). Made with three.js (MIT) and Electron (MIT).

@@ -1,0 +1,19 @@
+{
+  "name": "oswald-gilded-dark-knight",
+  "productName": "Oswald",
+  "version": "1.0.0",
+  "description": "Oswald, Gilded Dark Knight: one boss, one knight, two looks",
+  "author": "Oswald",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "mac": "electron-builder --mac --universal",
+    "win": "electron-builder --win --x64",
+    "linux": "electron-builder --linux --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
